@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تسجيل - MyDiary</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent1:#7c3aed; /* purple */
+      --accent2:#06b6d4; /* cyan */
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.04);
+      --success:#16a34a;
+      --danger:#ef4444;
+      --radius:14px;
+      --maxw:980px;
+      --font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font-family);
+      background: radial-gradient(1200px 400px at 10% 10%, rgba(124,58,237,0.12), transparent),
+                  radial-gradient(1000px 350px at 90% 90%, rgba(6,182,212,0.08), transparent),
+                  var(--bg);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+    }
+
+    /* left: branding / benefits */
+    .hero{
+      padding:32px;
+      border-radius:var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+      min-height:420px;
+    }
+    .logo{
+      display:flex;gap:12px;align-items:center;margin-bottom:18px
+    }
+    .logo .mark{
+      width:56px;height:56px;border-radius:12px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      font-weight:700;font-size:20px;color:white
+    }
+    h1{margin:0 0 8px 0;font-size:26px}
+    p.lead{margin:0;color:var(--muted);line-height:1.55}
+
+    .features{display:grid;gap:12px;margin-top:22px}
+    .feature{display:flex;gap:12px;align-items:flex-start}
+    .feature .ico{width:40px;height:40px;border-radius:10px;background:var(--glass);display:grid;place-items:center}
+    .feature strong{display:block}
+
+    /* right: form card */
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:26px;
+      box-shadow: 0 8px 40px rgba(2,6,23,0.6);
+    }
+    form{display:flex;flex-direction:column;gap:12px}
+    .row{display:flex;gap:12px}
+    .row .col{flex:1}
+
+    label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+    input[type="text"],input[type="email"],input[type="password"],textarea,select{
+      width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;font-size:15px
+    }
+    textarea{min-height:90px;resize:vertical}
+
+    .actions{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+    .btn-primary{
+      background: linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:white;padding:12px 18px;border-radius:12px;border:0;font-weight:600;cursor:pointer
+    }
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:var(--muted);cursor:pointer}
+
+    .muted{color:var(--muted);font-size:13px}
+    .small{font-size:13px}
+
+    .pwd-row{display:flex;gap:8px;align-items:center}
+    .strength{height:8px;border-radius:8px;background:rgba(255,255,255,0.04);overflow:hidden;flex:1}
+    .strength > span{display:block;height:100%;width:0%;background:var(--danger);transition:width .25s ease,background .25s ease}
+
+    .terms{display:flex;gap:8px;align-items:center}
+
+    .footer-note{margin-top:12px;color:var(--muted);font-size:13px}
+
+    .error{border-color:var(--danger);box-shadow:0 0 0 4px rgba(239,68,68,0.06)}
+    .success{border-color:var(--success)}
+
+    /* responsive */
+    @media (max-width:900px){
+      .container{grid-template-columns:1fr;}
+      .hero{order:2}
+      .card{order:1}
+    }
+
+    /* simple focus styles */
+    input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 6px 18px rgba(2,6,23,0.6);border-color:rgba(124,58,237,0.6)}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="hero" aria-hidden="false">
+      <div class="logo">
+        <div class="mark">MD</div>
+        <div>
+          <div style="font-weight:700">MyDiary</div>
+          <div class="muted small">مفكرة يومية خاصة بك، بسيطة وآمنة</div>
+        </div>
+      </div>
+
+      <h1>ابدأي يومك بصفحة جديدة</h1>
+      <p class="lead">حفظ المذكرات، الأفكار، صور الذكريات والخطط — كل شيء مرتب في مكان واحد. التسجيل سريع وبسيط.</p>
+
+      <div class="features">
+        <div class="feature">
+          <div class="ico">🔒</div>
+          <div>
+            <strong>خصوصية تامة</strong>
+            <div class="muted">سجلاتك خاصة لك وحدك، مع امكانية قفل الحساب.</div>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="ico">✨</div>
+          <div>
+            <strong>تصميم مريح</strong>
+            <div class="muted">واجهة بسيطة تساعدك على الكتابة دون تشتت.</div>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="ico">⚡</div>
+          <div>
+            <strong>سريع وآمن</strong>
+            <div class="muted">تسجيل دخول سريع مع حماية قوية.</div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <section class="card" aria-labelledby="signup-title">
+      <h2 id="signup-title" style="margin:0 0 6px 0">انشئ حسابك</h2>
+      <p class="muted small">ادخلي بياناتك علشان تبدأي رحلة تدوينك.</p>
+
+      <form id="signupForm" novalidate>
+        <div class="row">
+          <div class="col">
+            <label for="name">الاسم الكامل</label>
+            <input id="name" name="name" type="text" placeholder="اسمك" required>
+          </div>
+          <div class="col">
+            <label for="dob">تاريخ الميلاد</label>
+            <input id="dob" name="dob" type="date">
+          </div>
+        </div>
+
+        <div>
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+        </div>
+
+        <div>
+          <label for="username">اسم المستخدم</label>
+          <input id="username" name="username" type="text" placeholder="@username" required>
+        </div>
+
+        <div>
+          <label for="password">كلمة السر</label>
+          <div class="pwd-row">
+            <input id="password" name="password" type="password" placeholder="كلمة سر قوية" required>
+            <button type="button" id="togglePwd" class="btn-ghost" aria-pressed="false">اظهر</button>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:12px;align-items:center">
+            <div class="strength" aria-hidden="true"><span id="strBar"></span></div>
+            <div id="strText" class="muted small">ضعيفة</div>
+          </div>
+        </div>
+
+        <div>
+          <label for="confirm">تأكيد كلمة السر</label>
+          <input id="confirm" name="confirm" type="password" placeholder="اعدي كلمة السر" required>
+        </div>
+
+        <div>
+          <label for="bio">نبذة عني (اختياري)</label>
+          <textarea id="bio" name="bio" placeholder="اكتبي ما تحبي عن نفسك..."></textarea>
+        </div>
+
+        <div class="terms">
+          <input id="remember" type="checkbox" name="remember">
+          <label for="remember" class="muted">تذكرني على هذا الجهاز</label>
+        </div>
+
+        <div class="actions">
+          <div class="muted small">بالتسجيل انت موافقة على شروط الاستخدام وسياسة الخصوصية.</div>
+          <div style="display:flex;gap:8px">
+            <button type="reset" class="btn-ghost">اعادة</button>
+            <button type="submit" class="btn-primary">سجل الآن</button>
+          </div>
+        </div>
+
+        <div id="msg" class="footer-note" role="status" aria-live="polite"></div>
+      </form>
+
+    </section>
+  </div>
+
+  <script>
+    // small client-side helpers: password strength, toggle, basic validation
+    const pwd = document.getElementById('password');
+    const confirmPwd = document.getElementById('confirm');
+    const strBar = document.getElementById('strBar');
+    const strText = document.getElementById('strText');
+    const toggle = document.getElementById('togglePwd');
+    const form = document.getElementById('signupForm');
+    const msg = document.getElementById('msg');
+
+    function scorePassword(s){
+      let score=0;
+      if(!s) return score;
+      // length
+      if(s.length >= 8) score += 2;
+      else if(s.length >=6) score +=1;
+      // variety
+      if(/[a-z]/.test(s) && /[A-Z]/.test(s)) score +=1;
+      if(/[0-9]/.test(s)) score +=1;
+      if(/[^A-Za-z0-9]/.test(s)) score +=1;
+      if(s.length >= 12) score +=1;
+      return Math.min(score,5);
+    }
+
+    function updateStrength(){
+      const sc = scorePassword(pwd.value);
+      const pct = (sc/5)*100;
+      strBar.style.width = pct + '%';
+      if(sc <=1){ strBar.style.background = 'var(--danger)'; strText.textContent='ضعيفة'; }
+      else if(sc<=3){ strBar.style.background = '#f59e0b'; strText.textContent='متوسطة'; }
+      else{ strBar.style.background = 'var(--success)'; strText.textContent='قوية'; }
+    }
+
+    pwd.addEventListener('input', updateStrength);
+
+    toggle.addEventListener('click', ()=>{
+      const shown = pwd.type === 'text';
+      pwd.type = shown ? 'password':'text';
+      confirmPwd.type = shown ? 'password':'text';
+      toggle.textContent = shown ? 'اظهر' : 'اخفي';
+      toggle.setAttribute('aria-pressed', String(!shown));
+    });
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      // simple checks
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const username = document.getElementById('username');
+
+      // reset visuals
+      [pwd,confirmPwd,email,username,name].forEach(i=>i.classList.remove('error'));
+      msg.textContent='';
+
+      if(!name.value.trim()){ name.classList.add('error'); name.focus(); msg.textContent='الرجاء ادخال الاسم.'; return }
+      if(!/\S+@\S+\.\S+/.test(email.value)){ email.classList.add('error'); email.focus(); msg.textContent='بريد إلكتروني غير صحيح.'; return }
+      if(username.value.trim().length < 3){ username.classList.add('error'); username.focus(); msg.textContent='اسم المستخدم قصير جداً.'; return }
+      if(pwd.value.length < 6){ pwd.classList.add('error'); pwd.focus(); msg.textContent='كلمة السر قصيرة جداً.'; return }
+      if(pwd.value !== confirmPwd.value){ confirmPwd.classList.add('error'); confirmPwd.focus(); msg.textContent='كلمتا السر غير متطابقتين.'; return }
+
+      // simulate success (in real app, send to server via fetch)
+      msg.style.color = 'var(--success)';
+      msg.textContent = 'تم إنشاء الحساب بنجاح — مرحباً بكِ في MyDiary!';
+      form.reset();
+      updateStrength();
+    });
+
+  </script>
+</body>
+</html>
